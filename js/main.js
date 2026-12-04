@@ -347,7 +347,7 @@
     const mx = gsap.quickTo(preview, 'x', { duration: 0.6, ease: 'power3' }), my = gsap.quickTo(preview, 'y', { duration: 0.6, ease: 'power3' });
     menu.addEventListener('mousemove', (e) => { mx(e.clientX + 40); my(e.clientY - 165); });
   }
-  addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (menuOpen) toggleMenu(false); closeLightbox(); } });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (menuOpen) toggleMenu(false); closeLightbox(); closeRef(); } });
 
   /* in-page anchors */
   $$('a[href^="#"]').forEach((a) => {
@@ -438,7 +438,7 @@
       y: -80, rotate: () => rand(-40, 40), opacity: 0, duration: 0.9, ease: 'back.out(2)', stagger: 0.08,
       delay: inView(job) ? i * 0.15 : 0, scrollTrigger: st,
     });
-    gsap.from($$('h3, p, a', job), {
+    gsap.from($$('h3, p, a, button', job), {
       y: 30, opacity: 0, duration: 0.8, ease: 'power3.out', stagger: 0.06,
       delay: inView(job) ? i * 0.15 + 0.2 : 0, scrollTrigger: { ...st },
     });
@@ -743,6 +743,33 @@
     if (!img) return;
     const cap = t.querySelector?.('figcaption')?.textContent || img.alt;
     openLightbox(img.src, cap);
+  });
+
+  /* =========================================================
+     REFERENCE POP-UP
+     ========================================================= */
+  const ref = $('#reference');
+  let refOpener = null;
+  function openRef(btn) {
+    refOpener = btn;
+    ref.classList.add('is-open');
+    ref.setAttribute('aria-hidden', 'false');
+    lenis?.stop();
+    $('.ref__close', ref).focus();
+  }
+  function closeRef() {
+    if (!ref.classList.contains('is-open')) return;
+    ref.classList.remove('is-open');
+    ref.setAttribute('aria-hidden', 'true');
+    lenis?.start();
+    refOpener?.focus({ preventScroll: true });
+  }
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-ref]');
+    if (btn) openRef(btn);
+  });
+  ref.addEventListener('click', (e) => {
+    if (e.target === ref || e.target.closest('.ref__close')) closeRef();
   });
 
   /* =========================================================
