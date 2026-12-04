@@ -562,6 +562,14 @@
      ========================================================= */
   gsap.from('.product__jerseys', { xPercent: -30, opacity: 0, duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: '.product__stage', start: 'top 75%' } });
   gsap.from('.product__caps img', { rotate: -200, scale: 0.4, opacity: 0, duration: 1.6, ease: 'expo.out', clearProps: 'transform', scrollTrigger: { trigger: '.product__caps', start: 'top 85%' } });
+  // touch screens: tap the caps to give them a spin (mouse users spin them on hover)
+  if (!finePointer) {
+    const caps = $('.product__caps img');
+    caps?.addEventListener('click', () => {
+      gsap.to(caps, { rotation: '+=360', duration: 1.2, ease: 'expo.out' });
+      gsap.fromTo(caps, { scale: 1 }, { scale: 1.05, duration: 0.6, ease: 'power2.out', yoyo: true, repeat: 1 });
+    });
+  }
   const stage = $('.product__stage');
   stage.addEventListener('mousemove', (e) => {
     const r = stage.getBoundingClientRect();

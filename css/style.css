@@ -358,8 +358,11 @@ em { font-family: var(--serif); font-style: italic; font-size: 1.12em; }
 .product__spot { position: absolute; inset: 0; background: radial-gradient(circle 220px at var(--sx, 50%) var(--sy, 50%), rgba(245, 197, 24, 0.35), transparent 70%); mix-blend-mode: multiply; pointer-events: none; }
 .product__jerseys { width: 100%; position: relative; }
 .product__caps { display: flex; align-items: center; gap: 3rem; margin-top: 4rem; justify-content: flex-end; }
-.product__caps img { width: min(380px, 60vw); transition: transform 1.2s var(--ease); }
-.product__caps img:hover { transform: rotate(360deg) scale(1.05); }
+.product__caps img { width: min(380px, 60vw); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+@media (hover: hover) and (pointer: fine) {
+  .product__caps img { transition: transform 1.2s var(--ease); }
+  .product__caps img:hover { transform: rotate(360deg) scale(1.05); }
+}
 
 /* ---------- 04 social ---------- */
 .brand { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 2.5rem 4rem; align-items: center; margin-bottom: 9rem; }
