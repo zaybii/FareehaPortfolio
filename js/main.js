@@ -554,7 +554,8 @@
     rotateY: -90, y: 60, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: 0.12,
     scrollTrigger: { trigger: '.logos__grid', start: 'top 85%' },
   });
-  $$('.flip').forEach((f) => f.addEventListener('click', () => f.classList.toggle('is-flipped')));
+  // touch screens: tap to flip, tap again to flip back (mouse users flip on hover)
+  if (!finePointer) $$('.flip').forEach((f) => f.addEventListener('click', () => f.classList.toggle('is-flipped')));
 
   /* =========================================================
      03 PRODUCT
