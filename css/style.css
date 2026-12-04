@@ -339,7 +339,7 @@ em { font-family: var(--serif); font-style: italic; font-size: 1.12em; }
 /* ---------- 02 logos ---------- */
 .logos__intro { max-width: 60ch; color: var(--muted); margin-bottom: 3rem; font-size: 1.05rem; }
 .logos__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; perspective: 1400px; }
-.flip { aspect-ratio: 3 / 3.8; }
+.flip { aspect-ratio: 3 / 3.8; container-type: inline-size; }
 .flip__in { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.9s var(--ease); }
 .flip:hover .flip__in, .flip.is-flipped .flip__in { transform: rotateY(180deg); }
 .flip__front, .flip__back { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 999px 999px 10px 10px; overflow: hidden; display: grid; place-items: center; }
@@ -347,10 +347,10 @@ em { font-family: var(--serif); font-style: italic; font-size: 1.12em; }
 .flip--dark .flip__front { background: #050505; border: 1px solid var(--line); }
 .flip__front img { width: 66%; height: 56%; object-fit: contain; margin-top: 14%; }
 .flip__front img.flip__zay { width: 46%; height: 44%; }
-.flip__back { transform: rotateY(180deg); background: var(--accent); color: var(--on-accent); text-align: center; padding: 2rem; display: flex; flex-direction: column; justify-content: center; gap: 0.4rem; }
-.flip__back b { font-family: var(--serif); font-weight: 400; font-size: 2rem; line-height: 1; }
-.flip__back span { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; }
-.flip__back em { font-size: 1.05rem; margin-top: 0.6rem; }
+.flip__back { transform: rotateY(180deg); background: var(--accent); color: var(--on-accent); text-align: center; padding: 2rem; padding: 30cqw 12cqw 12cqw; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.4rem; gap: 2.4cqw; }
+.flip__back b { font-family: var(--serif); font-weight: 400; font-size: 2rem; font-size: clamp(1rem, 11cqw, 2rem); line-height: 1; }
+.flip__back span { font-family: var(--mono); font-size: 0.7rem; font-size: clamp(0.55rem, 4cqw, 0.7rem); letter-spacing: 0.15em; text-transform: uppercase; }
+.flip__back em { font-size: 1rem; font-size: clamp(0.68rem, 6cqw, 1rem); line-height: 1.3; margin-top: 2cqw; max-width: 22ch; }
 
 /* ---------- 03 product ---------- */
 .product__stage { position: relative; padding: 3rem 0; background: radial-gradient(ellipse at 50% 60%, #ececec 0%, #8d8d8d 45%, var(--bg) 75%); border-radius: 12px; overflow: hidden; }
@@ -515,6 +515,7 @@ em { font-family: var(--serif); font-style: italic; font-size: 1.12em; }
   .background__cols > div:last-child { margin-top: 0; }
   .numbers__grid { grid-template-columns: repeat(2, 1fr); }
   .doors__grid, .logos__grid, .phones, .mk-grid { grid-template-columns: repeat(2, 1fr); }
+  .flip { aspect-ratio: 3 / 4.2; }
   .cm-row { grid-template-columns: 1fr 1fr; }
   .brand--duo { grid-template-columns: 1fr; }
   .phone--up { transform: none; }
