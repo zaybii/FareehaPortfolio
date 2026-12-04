@@ -373,7 +373,7 @@
       scrollTrigger: { trigger: h, start: 'top 85%' },
     });
   });
-  $$('.room__desc, .label, .eyebrow, .logos__intro, .brand__file, .brand__note, .tools__more, .hand-note, .doors__sub, .zay__lead, .arrow-list li, .edu li, .plaque').forEach((el) => {
+  $$('.room__desc, .label, .eyebrow, .logos__intro, .brand__file, .brand__note, .tools__more, .hand-note, .doors__sub, .edu li, .plaque').forEach((el) => {
     gsap.from(el, { opacity: 0, y: 30, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%' } });
   });
 
@@ -550,14 +550,6 @@
   /* =========================================================
      02 LOGOS
      ========================================================= */
-  const zayTl = gsap.timeline({ scrollTrigger: { trigger: '.zay__stage', start: 'top 70%' } });
-  const arrowPaths = $$('.zay__arrow path');
-  arrowPaths.forEach((p) => { const l = p.getTotalLength(); gsap.set(p, { strokeDasharray: l, strokeDashoffset: l }); });
-  zayTl.from('.zay__stage', { clipPath: 'inset(100% 0 0 0 round 50% 50% 12px 12px)', duration: 1.2, ease: 'expo.inOut' })
-    .to('.zay__logo', { clipPath: 'inset(0 0% 0 0)', duration: 1.6, ease: 'power2.inOut' }, '-=0.3')
-    .to(arrowPaths, { strokeDashoffset: 0, duration: 0.8, stagger: 0.5, ease: 'power2.out' }, '-=1.2')
-    .from('.zay__word', { letterSpacing: '1.4em', opacity: 0, duration: 1.2, ease: 'expo.out' }, '-=0.6');
-  gsap.to('.zay__grid', { backgroundPosition: '34px 34px', duration: 3, repeat: -1, ease: 'none' });
   gsap.from('.flip', {
     rotateY: -90, y: 60, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: 0.12,
     scrollTrigger: { trigger: '.logos__grid', start: 'top 85%' },
