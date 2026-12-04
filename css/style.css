@@ -350,8 +350,8 @@ em { font-family: var(--serif); font-style: italic; font-size: 1.12em; }
 .flip__front img.flip__zay { width: 46%; height: 44%; }
 .flip__back { transform: rotateY(180deg); background: var(--accent); color: var(--on-accent); text-align: center; padding: 2rem; padding: 30cqw 12cqw 12cqw; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.4rem; gap: 2.4cqw; }
 .flip__back b { font-family: var(--serif); font-weight: 400; font-size: 2rem; font-size: clamp(1rem, 11cqw, 2rem); line-height: 1; }
-.flip__back span { font-family: var(--mono); font-size: 0.7rem; font-size: clamp(0.55rem, 4cqw, 0.7rem); letter-spacing: 0.15em; text-transform: uppercase; }
-.flip__back em { font-size: 1rem; font-size: clamp(0.68rem, 6cqw, 1rem); line-height: 1.3; margin-top: 2cqw; max-width: 22ch; }
+.flip__back span { font-family: var(--mono); font-size: 0.7rem; font-size: clamp(0.55rem, 4.4cqw, 0.78rem); letter-spacing: 0.15em; text-transform: uppercase; }
+.flip__back em { font-size: 1rem; font-size: clamp(0.68rem, 6.6cqw, 1.15rem); line-height: 1.3; margin-top: 2cqw; max-width: 22ch; }
 
 /* ---------- 03 product ---------- */
 .product__stage { position: relative; padding: 3rem 0; background: radial-gradient(ellipse at 50% 60%, #ececec 0%, #8d8d8d 45%, var(--bg) 75%); border-radius: 12px; overflow: hidden; }
