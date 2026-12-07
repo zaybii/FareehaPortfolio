@@ -543,3 +543,8 @@ em { font-family: var(--serif); font-style: italic; font-size: 1.12em; }
   *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
   .grain { display: none; }
 }
+
+/* brand names link to their Instagram pages */
+.brand__file p a { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.25em; transition: color 0.3s; }
+.brand__file p a::after { content: ' ↗'; color: var(--accent); font-size: 0.8em; }
+@media (hover: hover) and (pointer: fine) { .brand__file p a:hover { color: var(--accent); } }
