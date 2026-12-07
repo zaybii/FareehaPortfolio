@@ -388,9 +388,10 @@ em { font-family: var(--serif); font-style: italic; font-size: 1.12em; }
 .cm-row { grid-column: 1 / -1; display: grid; grid-template-columns: 0.8fr 1fr 1fr 1fr; gap: 1.2rem; align-items: center; }
 .cm-row img { width: 100%; border-radius: 6px; aspect-ratio: 1; object-fit: cover; }
 .brand--duo { grid-template-columns: 1fr 1fr; align-items: start; }
+.brand--duo .brand__file { margin-bottom: 2rem; }
+.brand--duo .stack-hint { text-align: center; margin: 3.5rem 0 1.5rem; }
+.brand--duo .stack { margin: 0 auto; width: min(85%, 380px); }
 .phone--wide { aspect-ratio: 9 / 16; max-width: 340px; margin: 0 auto; }
-.cap { text-align: center; margin-top: 1rem; color: var(--muted); font-size: 0.95rem; }
-.cap b { color: var(--ink); font-weight: 500; }
 .edms { margin-top: 4rem; }
 .edms__head { display: grid; grid-template-columns: auto 1fr; gap: 3rem; align-items: end; margin-bottom: 3rem; }
 .edms__head p { color: var(--muted); max-width: 42ch; }
