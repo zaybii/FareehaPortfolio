@@ -170,6 +170,8 @@ em { font-family: var(--serif); font-style: italic; font-size: 1.12em; }
 .menu__list a:hover { color: var(--accent); font-style: italic; }
 .menu__preview { position: fixed; left: 0; top: 0; width: 260px; height: 330px; pointer-events: none; opacity: 0; z-index: 1; overflow: hidden; border-radius: 140px 140px 8px 8px; }
 .menu__preview img { width: 100%; height: 100%; object-fit: cover; }
+.menu__preview img[src*="st-laptop"], .menu__preview img[src*="zay."] { object-fit: contain; }
+.menu__preview img[src*="zay."] { padding: 26% 20% 14%; }
 .menu__foot { position: absolute; bottom: 2rem; left: var(--pad); font-family: var(--mono); font-size: 0.72rem; color: var(--muted); opacity: 0; }
 .menu.is-open .menu__foot { opacity: 1; transition: opacity 0.5s 0.6s; }
 
@@ -375,16 +377,15 @@ em { font-family: var(--serif); font-style: italic; font-size: 1.12em; }
 .stack { position: relative; width: min(100%, 420px); aspect-ratio: 1; justify-self: center; }
 .stack img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 6px; box-shadow: 0 30px 50px -20px rgba(0, 0, 0, 0.8); user-select: none; }
 .stack--tall { width: min(72%, 300px); aspect-ratio: 9 / 16; }
+.stack--post { width: min(80%, 360px); aspect-ratio: 4 / 5; }
+.mk-aside .brand__note { margin-bottom: 1rem; }
 .phones { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
 .phone { position: relative; aspect-ratio: 9 / 16; border-radius: 26px; overflow: hidden; border: 6px solid #1c1a1a; box-shadow: 0 0 0 1px var(--line), 0 30px 60px -25px rgba(0, 0, 0, 0.9); background: #000; }
 .phone::before { content: ""; position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 30%; height: 14px; border-radius: 10px; background: #000; z-index: 2; }
 .phone video { width: 100%; height: 100%; object-fit: cover; }
 .phone--up { transform: translateY(-3rem); }
-.phones .phone:nth-child(1), .phones .phone:nth-child(3) { aspect-ratio: 4 / 5; border-radius: 14px; }
-.phones .phone:nth-child(1)::before, .phones .phone:nth-child(3)::before { display: none; }
-.mk-grid { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
-.mk-grid img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; transition: transform 0.5s var(--ease), filter 0.5s; }
-.mk-grid img:hover { transform: translateY(-8px) rotate(-1.5deg); }
+.phones .phone:nth-child(1) { aspect-ratio: 4 / 5; border-radius: 14px; }
+.phones .phone:nth-child(1)::before { display: none; }
 .brand--duo { grid-template-columns: 1fr 1fr; align-items: start; row-gap: 0; }
 .brand--duo > div { display: grid; grid-template-rows: subgrid; grid-row: span 4; align-content: start; }
 .brand--duo .brand__file { margin-bottom: 2rem; }
@@ -517,7 +518,7 @@ em { font-family: var(--serif); font-style: italic; font-size: 1.12em; }
   .about, .expertise, .background__cols, .brand { grid-template-columns: 1fr; }
   .background__cols > div:last-child { margin-top: 0; }
   .numbers__grid { grid-template-columns: repeat(2, 1fr); }
-  .doors__grid, .logos__grid, .phones, .mk-grid { grid-template-columns: repeat(2, 1fr); }
+  .doors__grid, .logos__grid, .phones { grid-template-columns: repeat(2, 1fr); }
   .flip { aspect-ratio: 3 / 4.2; }
   .brand--duo { grid-template-columns: 1fr; }
   .brand--duo > div + div { margin-top: 6rem; }

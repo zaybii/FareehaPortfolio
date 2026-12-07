@@ -616,9 +616,6 @@
   $$('.brand--duo .phone').forEach((ph) => {
     gsap.from(ph, { y: 120, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: ph, start: 'top 90%' } });
   });
-  $$('.mk-grid img').forEach((img, i) => {
-    gsap.from(img, { y: 80, rotate: (i % 2 ? 4 : -4), opacity: 0, duration: 1, ease: 'expo.out', clearProps: 'transform', scrollTrigger: { trigger: img, start: 'top 92%' } });
-  });
 
   /* EDM fan-out */
   const edms = $$('.edms__fan img');
