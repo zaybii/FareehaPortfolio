@@ -385,9 +385,8 @@ em { font-family: var(--serif); font-style: italic; font-size: 1.12em; }
 .mk-grid { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
 .mk-grid img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; transition: transform 0.5s var(--ease), filter 0.5s; }
 .mk-grid img:hover { transform: translateY(-8px) rotate(-1.5deg); }
-.cm-row { grid-column: 1 / -1; display: grid; grid-template-columns: 0.8fr 1fr 1fr 1fr; gap: 1.2rem; align-items: center; }
-.cm-row img { width: 100%; border-radius: 6px; aspect-ratio: 1; object-fit: cover; }
-.brand--duo { grid-template-columns: 1fr 1fr; align-items: start; }
+.brand--duo { grid-template-columns: 1fr 1fr; align-items: start; row-gap: 0; }
+.brand--duo > div { display: grid; grid-template-rows: subgrid; grid-row: span 4; align-content: start; }
 .brand--duo .brand__file { margin-bottom: 2rem; }
 .brand--duo .stack-hint { text-align: center; margin: 3.5rem 0 1.5rem; }
 .brand--duo .stack { margin: 0 auto; width: min(85%, 380px); }
@@ -520,8 +519,8 @@ em { font-family: var(--serif); font-style: italic; font-size: 1.12em; }
   .numbers__grid { grid-template-columns: repeat(2, 1fr); }
   .doors__grid, .logos__grid, .phones, .mk-grid { grid-template-columns: repeat(2, 1fr); }
   .flip { aspect-ratio: 3 / 4.2; }
-  .cm-row { grid-template-columns: 1fr 1fr; }
   .brand--duo { grid-template-columns: 1fr; }
+  .brand--duo > div + div { margin-top: 6rem; }
   .phone--up { transform: none; }
   .gallery__room { grid-template-columns: 1fr; gap: 3rem; }
   .gallery__room > .framed { grid-column: 1 !important; max-width: 520px; margin: 0 auto; width: 100%; }
