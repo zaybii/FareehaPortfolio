@@ -373,7 +373,7 @@
       scrollTrigger: { trigger: h, start: 'top 85%' },
     });
   });
-  $$('.room__desc, .label, .eyebrow, .logos__intro, .brand__file, .brand__note, .tools__more, .hand-note, .doors__sub, .edu li, .plaque').forEach((el) => {
+  $$('.room__desc, .label, .eyebrow, .logos__intro, .brand__file, .tools__more, .hand-note, .doors__sub, .edu li, .plaque').forEach((el) => {
     gsap.from(el, { opacity: 0, y: 30, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%' } });
   });
 
@@ -584,7 +584,7 @@
   $$('.stack').forEach((stack) => {
     const imgs = $$('img', stack);
     const layout = () => $$('img', stack).forEach((img, i, all) => {
-      const depth = all.length - 1 - i;
+      const depth = Math.min(all.length - 1 - i, 3); // only the top few cards fan out, the rest sit hidden underneath
       gsap.to(img, { rotate: depth * -5 + (depth ? 2 : 0), x: depth * -14, y: depth * 10, scale: 1 - depth * 0.04, duration: 0.6, ease: 'power3' });
     });
     layout();
@@ -601,19 +601,49 @@
     });
   });
 
-  /* videos: play only when on screen */
+  /* videos: click to play with sound, click again to pause; one at a time, paused when scrolled away */
+  const playIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>';
+  const pauseIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>';
+  const phones = $$('.phone').filter((ph) => $('video', ph));
+  const setState = (ph, playing) => {
+    ph.classList.toggle('is-playing', playing);
+    ph.dataset.cursor = playing ? 'pause' : 'play';
+    const btn = $('.phone__play', ph);
+    btn.innerHTML = `<span>${playing ? pauseIcon : playIcon}</span>`;
+    btn.setAttribute('aria-label', playing ? 'Pause video' : 'Play video with sound');
+    const label = $('.cursor__label');
+    if (label && ph.matches(':hover')) label.textContent = ph.dataset.cursor;
+  };
+  phones.forEach((ph) => {
+    const v = $('video', ph);
+    v.muted = false;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'phone__play';
+    ph.append(btn);
+    setState(ph, false);
+    v.addEventListener('play', () => {
+      phones.forEach((other) => { if (other !== ph) $('video', other).pause(); });
+      setState(ph, true);
+    });
+    v.addEventListener('pause', () => setState(ph, false));
+    btn.addEventListener('click', () => {
+      if (v.paused) { v.muted = false; v.play().catch(() => {}); }
+      else v.pause();
+    });
+  });
   const vio = new IntersectionObserver((entries) => entries.forEach((en) => {
     const v = en.target;
-    if (en.isIntersecting) { if (v.preload === 'none') v.preload = 'auto'; v.play().catch(() => {}); }
+    if (en.isIntersecting) { if (v.preload === 'none') v.preload = 'metadata'; }
     else v.pause();
-  }), { threshold: 0.35 });
+  }), { threshold: 0.2 });
   $$('video').forEach((v) => vio.observe(v));
 
-  gsap.from('.phones .phone', {
+  gsap.from('.reel-row--4 .phone', {
     y: 120, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: 0.1,
-    scrollTrigger: { trigger: '.phones', start: 'top 80%' },
+    scrollTrigger: { trigger: '.reel-row--4', start: 'top 80%' },
   });
-  $$('.brand--duo .phone').forEach((ph) => {
+  $$('.brand--duo .reel-row .phone').forEach((ph) => {
     gsap.from(ph, { y: 120, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: ph, start: 'top 90%' } });
   });
 
