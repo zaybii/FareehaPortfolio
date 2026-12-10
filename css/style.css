@@ -455,16 +455,17 @@ em { font-family: var(--serif); font-style: italic; font-size: 1.12em; }
 .plaque b { display: block; font-family: var(--serif); font-style: italic; text-transform: none; letter-spacing: 0; font-size: 1.15rem; color: var(--ink); font-weight: 400; }
 
 /* ---------- 08 additional ---------- */
-.collage { position: relative; display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: 70px; gap: 1.2rem; }
-.collage figure { position: relative; overflow: hidden; border-radius: 4px; }
-.collage figure img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
-.collage figure:hover img { transform: scale(1.06); }
-.collage figcaption { position: absolute; left: 0.8rem; bottom: 0.6rem; font-family: var(--hand); font-size: 1.2rem; color: var(--ink); text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8); }
-.collage figure:nth-child(1) { grid-column: 1 / span 3; grid-row: 2 / span 5; }
-.collage figure:nth-child(2) { grid-column: 4 / span 4; grid-row: 1 / span 7; }
-.collage figure:nth-child(3) { grid-column: 8 / span 5; grid-row: 1 / span 4; }
-.collage figure:nth-child(4) { grid-column: 2 / span 6; grid-row: 9 / span 4; }
-.collage figure:nth-child(5) { grid-column: 9 / span 3; grid-row: 6 / span 7; }
+/* a row of artworks spilling out of an open envelope: flap (1) < artworks (2) < pocket (3) */
+.spill { --h: clamp(240px, 27vw, 400px); position: relative; height: calc(var(--h) * 1.6); margin: 0 calc(var(--pad) * -1); overflow: hidden; user-select: none; touch-action: pan-y; }
+.spill__env { position: absolute; left: calc(var(--h) * -0.17); top: 50%; width: calc(var(--h) * 1.577); height: calc(var(--h) * 1.24); transform: translateY(-50%) rotate(-8deg); pointer-events: none; z-index: 1; overflow: visible; filter: drop-shadow(0 25px 30px rgba(0, 0, 0, 0.7)); }
+.spill__env--front { z-index: 3; filter: drop-shadow(3px 0 5px rgba(0, 0, 0, 0.45)); will-change: transform; }
+@media (max-width: 600px) { .spill__env { left: calc(var(--h) * -0.45); } .spill__row { padding-left: calc(var(--h) * 1.05); } }
+.spill__row { display: flex; align-items: center; gap: 1.5rem; height: 100%; padding: 0 var(--pad) 0 calc(var(--h) * 1.5); overflow-x: auto; }
+.spill figure { position: relative; flex: none; height: var(--h); aspect-ratio: var(--ar); overflow: hidden; border-radius: 4px; box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.8); }
+.spill figure img { width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; }
+.spill figcaption { position: absolute; left: 0.8rem; right: 0.8rem; bottom: 0.6rem; font-family: var(--hand); font-size: 1.2rem; line-height: 1.15; color: var(--ink); text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8); }
+.spill.is-live .spill__row { display: block; position: absolute; inset: 0; height: auto; z-index: 2; padding: 0; overflow: visible; }
+.spill.is-live figure { position: absolute; left: 0; top: 50%; will-change: transform; opacity: 0; }
 
 /* =========================================================
    CONTACT
@@ -532,10 +533,6 @@ em { font-family: var(--serif); font-style: italic; font-size: 1.12em; }
   .gallery__room > .framed { grid-column: 1 !important; max-width: 520px; margin: 0 auto; width: 100%; }
   .ink__head, .edms__head { grid-template-columns: 1fr; gap: 1rem; }
   .contact__grid { grid-template-columns: 1fr 1fr; }
-  .collage { grid-template-columns: repeat(2, 1fr); grid-auto-rows: auto; }
-  .collage figure { grid-column: auto !important; grid-row: auto !important; aspect-ratio: 4 / 5; }
-  .collage figure:nth-child(1), .collage figure:nth-child(2) { aspect-ratio: 2 / 3; }
-  .collage figure:nth-child(3), .collage figure:nth-child(4) { grid-column: 1 / -1 !important; aspect-ratio: 16 / 10; }
   .table { height: 140vw; }
   .snap { width: 40vw; }
   .board { max-height: none; }

@@ -662,6 +662,95 @@
   });
 
   /* =========================================================
+     08 ADDITIONAL — artworks spilling out of an envelope
+     ========================================================= */
+  const spill = $('#spill');
+  if (spill) {
+    // the envelope photo, turned so its flap points right; the same photo is drawn twice, cut to the
+    // whole envelope (behind the artworks) and to just its pocket (in front of them)
+    const env = (cls, id, cut) => `<svg class="spill__env ${cls}" viewBox="168 52 1666 1310" aria-hidden="true">
+      <defs><clipPath id="${id}"><path d="${cut}"/></clipPath></defs>
+      <g transform="translate(2000 0) rotate(90)"><image href="assets/img/envelope-yellow.jpg" width="1414" height="2000" clip-path="url(#${id})"/></g></svg>`;
+    spill.insertAdjacentHTML('afterbegin', env('', 'envAll', 'M62 1820V858L92 757L148 701L129 607L294 567L547 334L705 179H709L733 198L923 383L962 416L1109 385L1160 609L1317 761L1349 858L1351 1822Z'));
+    spill.insertAdjacentHTML('beforeend', env('spill__env--front', 'envPocket', 'M62 1820V862L118 868Q172 872 194 899L542 1258Q556 1273 578 1275H846Q862 1276 874 1266L1228 909Q1262 884 1302 868L1349 862L1351 1822Z'));
+
+    if (!reduced) {
+      spill.classList.add('is-live');
+      const row = $('.spill__row', spill);
+      const originals = $$('figure', row);
+      originals.forEach((f) => { const im = $('img', f); im.decoding = 'sync'; im.decode?.().catch(() => {}); }); // no blank frames as pieces leave the envelope
+      const gap = 34, tilts = [-3, 2.5, -1.5, 3, -2.5];
+      let items = [], loop = 0, h = 0, clip = 0, width = 0;
+      const build = () => {
+        $$('figure[aria-hidden]', row).forEach((c) => c.remove());
+        h = originals[0].offsetHeight; width = spill.clientWidth;
+        const b = $('.spill__env', spill);
+        clip = parseFloat(getComputedStyle(b).left) + h * 0.26; // everything left of this line is still inside the pocket
+        row.style.clipPath = `inset(0 0 0 ${clip}px)`;
+        const setWidth = originals.reduce((n, f) => n + f.offsetWidth + gap, 0);
+        const sets = Math.max(2, Math.ceil((width + h * 3) / setWidth));
+        for (let s = 1; s < sets; s++) originals.forEach((f) => { const c = f.cloneNode(true); c.setAttribute('aria-hidden', 'true'); row.append(c); });
+        let x = 0;
+        items = $$('figure', row).map((el, i) => {
+          const w = el.offsetWidth, it = { el, w, c: x + w / 2, i };
+          x += w + gap;
+          return it;
+        });
+        loop = x;
+      };
+      build();
+
+      const clamp01 = (n) => Math.min(1, Math.max(0, n));
+      let t = 0, speed = 1, hover = false, dragging = false, moved = 0, lastX = 0, fling = 0, last = 0, raf = 0, intro = 0;
+      const draw = (now) => {
+        const origin = clip - h * 0.75;                             // far enough in to hide the widest piece
+        const held = (1 - intro) * (1 - intro) * width;             // first view: the row eases out of the envelope
+        items.forEach(({ el, w, c, i }) => {
+          const x = origin + ((c + t) % loop + loop) % loop - held;
+          const shown = x + w / 2 + 20 > clip && x - w / 2 < width + 60;
+          el.style.opacity = shown ? 1 : 0;
+          el.style.pointerEvents = shown ? '' : 'none';
+          if (!shown) return;
+          const out = clamp01((x + w / 2 - clip) / (h * 1.8)), e = out * out * (3 - 2 * out);
+          const y = ((i % 2 ? 1 : -1) * h * 0.035 + Math.sin(now / 1400 + i * 1.7) * 6) * e;
+          const r = tilts[i % tilts.length] * e;
+          el.style.transform = `translate3d(${(x - w / 2).toFixed(1)}px, calc(-50% + ${y.toFixed(1)}px), 0) rotate(${r.toFixed(2)}deg)`;
+        });
+      };
+      const tick = (now) => {
+        const dt = Math.min(0.05, (now - last) / 1000 || 0);
+        last = now;
+        intro = Math.min(1, intro + dt / 23);
+        speed += ((hover || dragging ? 0 : 1) - speed) * Math.min(1, dt * 4);
+        if (!dragging) { t += h * 0.042 * speed * dt + fling * dt; fling *= Math.pow(0.04, dt); }
+        draw(now);
+        raf = requestAnimationFrame(tick);
+      };
+      new IntersectionObserver(([en]) => {
+        cancelAnimationFrame(raf);
+        if (en.isIntersecting) { last = performance.now(); raf = requestAnimationFrame(tick); }
+      }, { threshold: 0.15 }).observe(spill);
+
+      // hover pauses; drag or swipe moves the row
+      if (finePointer) {
+        spill.addEventListener('mouseover', (e) => { hover = !!e.target.closest('figure'); });
+        spill.addEventListener('mouseleave', () => { hover = false; });
+      }
+      let lastT = 0;
+      spill.addEventListener('pointerdown', (e) => { if (e.button) return; dragging = true; moved = 0; fling = 0; lastX = e.clientX; lastT = e.timeStamp; });
+      addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - lastX, ms = Math.max(8, e.timeStamp - lastT);
+        t += dx; moved += Math.abs(dx); fling = Math.max(-900, Math.min(900, dx / ms * 1000)); lastX = e.clientX; lastT = e.timeStamp;
+      });
+      ['pointerup', 'pointercancel'].forEach((n) => addEventListener(n, () => { dragging = false; }));
+      spill.addEventListener('click', (e) => { if (moved > 6) { e.stopPropagation(); e.preventDefault(); } }, true);
+      let rw = innerWidth;
+      addEventListener('resize', () => { if (innerWidth !== rw) { rw = innerWidth; build(); } });
+    }
+  }
+
+  /* =========================================================
      05 INKTOBER — film strip that runs with your scroll
      ========================================================= */
   const film = $('.film__track');
